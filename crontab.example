@@ -1,0 +1,4 @@
+# Every day at 6:10 AM local time. Install with: crontab -e
+# Replace /path/to with the real folder. The job only queues proposals; it never writes to the CRM.
+# It runs where state.db lives, because that file remembers past decisions.
+10 6 * * * cd /path/to/bellhaven-sync && .venv/bin/python pipeline.py >> pipeline.log 2>&1

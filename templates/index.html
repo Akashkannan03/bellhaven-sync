@@ -1,0 +1,117 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CRM Agent</title>
+<style>
+:root{--blue:#0176d3;--blue2:#014486;--tint:#eaf3fc;--ink:#16202e;--mute:#5b6675;--line:#e3e7ed;--bg:#f6f8fa;--green:#256b2c;--gtint:#e8f5e9;--red:#a61b12;--rtint:#fdecea}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:grid;grid-template-columns:244px 1fr;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui,-apple-system,sans-serif}
+a{color:var(--blue);text-decoration:none}:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+aside{background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;font-size:16px;font-weight:650;padding:0 8px 18px}
+.brand svg{width:28px;height:28px}
+aside h3{font-size:12px;font-weight:600;color:var(--mute);margin:14px 8px 6px}
+aside a{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:6px;color:var(--ink)}
+aside a:hover{background:var(--bg)}aside a.on{background:var(--tint);color:var(--blue2);font-weight:600}aside a span{color:var(--mute);font-weight:400;font-variant-numeric:tabular-nums}
+.foot{margin-top:auto;padding:16px 8px 0;color:var(--mute);font-size:12.5px}
+.app{display:flex;flex-direction:column;min-width:0;height:100vh}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;gap:24px}
+h1{font-size:18px;font-weight:650;margin:0}.prog{display:flex;align-items:center;gap:12px;color:var(--mute);white-space:nowrap}
+progress{appearance:none;width:150px;height:6px;border:0;border-radius:3px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:var(--blue)}progress::-moz-progress-bar{background:var(--blue)}
+.split{flex:1;display:grid;grid-template-columns:310px 1fr;min-height:0}
+.list{border-right:1px solid var(--line);background:#fff;overflow:auto}
+.list button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 18px;cursor:pointer}
+.list button:hover{background:var(--bg)}.list button.on{background:var(--tint)}.list b{display:block;font-weight:600}.list small{color:var(--mute);font-size:13px}
+.detail{display:flex;flex-direction:column;min-height:0;min-width:0}.detail[hidden]{display:none}
+.body{flex:1;overflow:auto;padding:26px 32px}.body>*{max-width:760px}
+h2{font-size:22px;font-weight:650;line-height:1.25;margin:0}.sub{color:var(--mute);margin:3px 0 20px}
+.ww{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:0;display:grid;grid-template-columns:52px 1fr;gap:12px 14px;font-size:15px}
+dt{font-weight:650;color:var(--blue)}dd{margin:0}dd div+div{margin-top:4px}.old{color:var(--mute);text-decoration:line-through}
+h4{font-size:14px;font-weight:650;margin:24px 0 8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 16px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}tr:last-child>*{border-bottom:0}
+th{color:var(--mute);font-weight:500;white-space:nowrap}.card td b{font-weight:600}
+.tag{display:inline-block;border-radius:4px;padding:1px 8px;font-size:12.5px;font-weight:600;white-space:nowrap;background:#eef0f3;color:var(--mute)}.tag.y{background:var(--gtint);color:var(--green)}.tag.r{background:var(--rtint);color:var(--red)}
+details{margin-top:18px}summary{cursor:pointer;color:var(--blue);font-weight:500;margin-bottom:8px}
+form{display:flex;gap:10px;padding:14px 32px;background:#fff;border-top:1px solid var(--line)}
+form button{font:inherit;font-weight:600;padding:8px 20px;border-radius:6px;border:1px solid var(--blue);cursor:pointer}.go{background:var(--blue);color:#fff}.go:hover{background:var(--blue2)}.no{background:#fff;color:var(--ink);border-color:#c3cad4!important}.no:hover{background:var(--bg)}form button:disabled{opacity:.6;cursor:default}
+input[name=reason]{font:inherit;flex:1;max-width:320px;min-width:120px;padding:7px 11px;border:1px solid #8d97a5;border-radius:6px;margin-left:auto}
+.err{background:var(--rtint);color:var(--red);border-radius:6px;padding:10px 14px;margin:0 0 16px}
+.toast{position:fixed;right:24px;top:70px;background:var(--ink);color:#fff;border-radius:8px;padding:11px 16px;max-width:380px;box-shadow:0 6px 20px #16202e33;z-index:5}
+.pad{padding:26px 32px;overflow:auto}.empty{padding:60px 32px;color:var(--mute)}.empty b{display:block;color:var(--ink);font-size:18px}
+@media(max-width:900px){body{display:block;height:auto}aside{border-right:0;border-bottom:1px solid var(--line)}.foot{display:none}.app{height:auto}.top{flex-wrap:wrap}.split{display:block}.list{max-height:260px;border-bottom:1px solid var(--line)}.body,form{padding-left:18px;padding-right:18px}form{position:sticky;bottom:0;flex-wrap:wrap}}
+</style>
+{% set labels={'name':'Name','billing_street':'Street','billing_city':'City','billing_zip':'Zip','care_type':'Care type','status':'Status','parent_id':'Owner','phone':'Phone','billing_state':'State','note':'Note','duplicate_of_account':'Duplicate of','chow_current_account':'Current account'} %}
+{% macro owner(a) %}{{(a.parent_name or 'no owner')|replace(' (Parent Account)','')}}{% endmacro %}
+{% macro money(n) %}${{'{:,}'.format(n)}}{% endmacro %}
+{% macro diffs(p,skip) %}{% for k,v in p.changes.items() if k not in skip %}<div>{{labels.get(k,k)}}: <span class="old">{{p.account[k] or 'blank'}}</span> → <b>{{v}}</b></div>{% endfor %}{% endmacro %}
+
+{% macro what(p) %}{% set a=p.account %}{% set l=p.location %}
+{% if p.kind=='create' %}Add this facility to the CRM under Bellhaven.
+{% elif p.kind=='chow_create' %}Keep the old account as it is. Create a new one under Bellhaven and link the two.
+{% elif p.kind=='chow_link' %}Link this account to <b>{{p.related[0].name}}</b>. Nothing else changes.
+{% elif p.kind=='reparent' %}<div>Owner: <span class="old">{{owner(a)}}</span> → <b>Bellhaven Senior Living</b></div>{{diffs(p,['parent_id','note'])}}
+{% elif p.kind=='duplicate' %}Mark this account Inactive. Keep <b>{{p.related[0].name}}</b> (<code>{{p.related[0].account_id}}</code>).
+{% elif p.kind=='needs_review' %}Mark it <b>Needs Review</b> so a person can check. The owner stays the same.
+{% else %}{{diffs(p,['note'])}}{% endif %}{% endmacro %}
+
+{% macro why(p) %}{% set a=p.account %}
+{% if p.kind=='create' %}It's on Bellhaven's website, but no CRM account matches it.
+{% elif p.kind=='chow_create' %}Bellhaven's website lists it, but the CRM has it under {{owner(a)}}. It has {{money(a.lifetime_revenue)}} in revenue and still owes {{money(a.outstanding_ar)}}, so billing needs the old account kept.
+{% elif p.kind=='chow_link' and not p.location %}It's not on Bellhaven's website, and {{owner(p.related[0])}} has an account at the same address, so it looks sold. It still owes {{money(a.outstanding_ar)}}, so billing needs this account kept.
+{% elif p.kind=='reparent' %}Bellhaven's website lists it, but the CRM {% if a.parent_name %}has it under {{owner(a)}}{% else %}shows no owner{% endif %}. It has {{money(a.lifetime_revenue)}} in revenue and owes {{money(a.outstanding_ar)}}, so the billing rule allows a direct move.
+{% elif p.kind=='update' %}It's the right facility, but these details don't match Bellhaven's website.
+{% elif p.kind=='duplicate' %}Both accounts are the same facility at {{p.related[0].billing_street}}, {{p.related[0].billing_city}}.
+{% elif p.kind=='needs_review' %}The CRM has it under Bellhaven, but it's not on their website. We found no new owner.
+{% elif p.kind=='name_style' %}It's the same facility with a different spelling. This one is optional.
+{% else %}{{p.why}}{% endif %}
+{% if p.judgment %}<div><b>Your call:</b> {{p.judgment}}</div>{% endif %}{% endmacro %}
+
+{% macro heading(p) %}{{p.account.name if p.account and p.kind in ('duplicate','needs_review','chow_link') else p.location.name}}{% endmacro %}
+{% macro place(p) %}{{p.location.city~', '~p.location.state if p.location else p.account.billing_city~', '~p.account.billing_state}}{% endmacro %}
+{% set rows=queue if not kind else queue|selectattr('kind','equalto',kind)|list %}
+{% set title={'history':'Decided','matched':'Already correct'}.get(view) or kinds.get(kind,'All fixes') %}
+<aside><div class="brand"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#0176d3"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>CRM Agent</div>
+<h3>To review</h3>
+<a href="/" class="{{'on' if view=='queue' and not kind}}">All fixes <span>{{queue|length}}</span></a>
+{% for k,label in kinds.items() if counts[k] or k==kind %}<a href="/?kind={{k}}" class="{{'on' if kind==k}}">{{label}} <span>{{counts[k]}}</span></a>{% endfor %}
+<h3>Records</h3>
+<a href="/history" class="{{'on' if view=='history'}}">Decided <span>{{decided|length}}</span></a>
+<a href="/matched" class="{{'on' if view=='matched'}}">Already correct <span>{{clean|length}}</span></a>
+{% if run %}<div class="foot">Last check: {{run.at[:10]}}<br>{{run.locations}} locations, {{run.accounts}} accounts</div>{% endif %}</aside>
+<div class="app"><div class="top"><h1>{{title}}</h1>{% set all=queue|length+decided|length %}{% if all %}<div class="prog">{{decided|length}} of {{all}} decided <progress max="{{all}}" value="{{decided|length}}"></progress></div>{% endif %}</div>
+{% if not run %}<div class="empty"><b>No checks yet</b>Run <code>pipeline.py</code> to compare the website with the CRM.</div>
+{% elif view=='queue' and not rows %}<div class="empty"><b>All done here</b>{% if queue %}<a href="/">See the other {{queue|length}} fixes</a>{% else %}The CRM matches the website, apart from anything you rejected.{% endif %}</div>
+{% elif view=='queue' %}
+{% set ns=namespace(cur=rows[0].key) %}{% for p in rows if p.key==sel %}{% set ns.cur=sel %}{% endfor %}
+<div class="split"><div class="list">{% for p in rows %}<button type="button" data-key="{{p.key}}" class="{{'on' if p.key==ns.cur}}"><b>{{heading(p)}}</b><small>{% if p.status=='error' %}Failed, try again{% else %}{{place(p)}}{% if not kind %} · {{kinds[p.kind]|replace(' (optional)','')}}{% endif %}{% endif %}</small></button>{% endfor %}</div>
+{% for p in rows %}{% set l=p.location %}{% set a=p.account %}{% set s=p.signals %}
+<section class="detail" id="d-{{p.key}}" {{'hidden' if p.key!=ns.cur}}><div class="body">
+{% if p.status=='error' %}<p class="err">Last attempt failed: {{p.result}}</p>{% endif %}
+<h2>{{heading(p)}}</h2><p class="sub">{{kinds[p.kind]}} · {{place(p)}}</p>
+<dl class="ww"><dt>What</dt><dd>{{what(p)}}</dd><dt>Why</dt><dd>{{why(p)}}</dd></dl>
+<h4>Proof</h4><div class="card"><table><tr><th></th><th>Website</th><th>CRM</th><th></th></tr>
+{% for label,k,w,c in [('Name','name',l and l.name,a and a.name),('Street','street',l and l.street,a and a.billing_street),('City','city',l and l.city~', '~l.state,a and a.billing_city~', '~a.billing_state),('Zip','zip',l and l.zip,a and a.billing_zip),('Phone','phone',l and l.phone,a and a.phone),('Administrator','administrator',l and l.administrator,(l.administrator if s and s.administrator else 'Not in contacts') if a and l else '')] %}<tr><th>{{label}}</th><td>{{w or '–'}}</td><td>{{c or '–'}}</td><td>{% if s %}<span class="tag {{'y' if s[k]}}">{{'Match' if s[k] else 'Different'}}</span>{% endif %}</td></tr>{% endfor %}
+{% if a %}<tr><th>Owner</th><td>{{'Bellhaven Senior Living' if l else 'Not listed'}}</td><td>{{owner(a)}}</td><td></td></tr>
+<tr><th>Revenue</th><td>–</td><td>{{money(a.lifetime_revenue)}}</td><td></td></tr><tr><th>Still owes</th><td>–</td><td>{{money(a.outstanding_ar)}}</td><td></td></tr>{% endif %}</table></div>
+{% if p.related %}<h4>{{'Similar names, ruled out' if p.kind=='create' else 'Related accounts'}}</h4><div class="card"><table>{% for r in p.related %}<tr><td><b>{{r.name}}</b><br><code>{{r.account_id}}</code></td><td>{{r.billing_street}}, {{r.billing_city}}, {{r.billing_state}}</td><td>{{owner(r)}}</td></tr>{% endfor %}</table></div>{% endif %}
+<details><summary>Exactly what gets written</summary><div class="card"><table>
+{% if a %}<tr><th>Account ID</th><td><code>{{a.account_id}}</code></td></tr>{% endif %}
+{% for k,v in (p.create or {}).items() %}<tr><th>New account: {{labels.get(k,k)}}</th><td>{{v}}</td></tr>{% endfor %}
+{% if p.link_field %}<tr><th>Old account: {{labels[p.link_field]}}</th><td>The new account's ID</td></tr>{% endif %}
+{% for k,v in p.changes.items() %}<tr><th>{{labels.get(k,k)}}</th><td>{{v}}</td></tr>{% endfor %}</table></div></details></div>
+<form method="post" action="/decide/{{p.key}}"><input type="hidden" name="csrf" value="{{csrf}}"><input type="hidden" name="kind" value="{{kind}}"><input type="hidden" name="next" value="{{loop.nextitem.key if not loop.last else ''}}"><input type="hidden" name="action" value="">
+<button class="go" value="approve">Approve</button><button class="no" value="reject">Reject</button><input name="reason" aria-label="Reason for rejecting" placeholder="Reason, if rejecting"></form></section>{% endfor %}</div>
+{% if toast %}<div class="toast" role="status">{{'Saved to CRM' if toast.status=='approved' else 'Rejected' if toast.status=='rejected' else 'Could not save'}}: {{heading(toast)}}</div>{% endif %}
+{% elif view=='history' %}<div class="pad">{% if decided %}<div class="card"><table><tr><th>Decision</th><th>Fix</th><th>Result</th></tr>{% for p in decided %}<tr><td><span class="tag {{'y' if p.status=='approved'}}">{{p.status|capitalize}}</span></td><td><b>{{heading(p)}}</b><br>{{kinds[p.kind]}}</td><td>{{p.result or p.reason or '–'}}</td></tr>{% endfor %}</table></div>{% else %}No decisions yet.{% endif %}</div>
+{% else %}<div class="pad"><div class="card"><table><tr><th>Facility</th><th>City</th><th>Account ID</th></tr>{% for m in clean %}<tr><td><b>{{m.location.name}}</b></td><td>{{m.location.city}}, {{m.location.state}}</td><td><code>{{m.account.account_id}}</code></td></tr>{% endfor %}</table></div></div>{% endif %}
+</div>
+<script>
+const items=[...document.querySelectorAll('.list button')];
+items.forEach(b=>b.onclick=()=>{items.forEach(x=>{const on=x===b;x.classList.toggle('on',on);document.getElementById('d-'+x.dataset.key).hidden=!on})});
+document.querySelector('.list .on')?.scrollIntoView({block:'nearest'});
+document.querySelectorAll('form').forEach(f=>{
+  f.addEventListener('submit',e=>{f.elements.action.value=e.submitter?.value||'';if(!f.elements.action.value){e.preventDefault();return}
+    f.querySelectorAll('button').forEach(b=>b.disabled=true);if(e.submitter.value==='approve')e.submitter.textContent='Saving…'});
+  // Enter in the reason box must never approve
+  f.elements.reason.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();f.querySelector('.no').focus()}})});
+const t=document.querySelector('.toast');if(t){setTimeout(()=>t.remove(),4000);const u=new URL(location);u.searchParams.delete('done');history.replaceState(null,'',u)}
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script></html>
